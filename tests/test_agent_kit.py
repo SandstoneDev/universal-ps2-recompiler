@@ -45,6 +45,14 @@ def test_skills_sync_to_tmp(tmp_path):
     (t / "user-own" / "SKILL.md").write_text("---\nname: user-own\ndescription: x\n---\n", encoding="utf-8")
     skills.sync([str(t)], say=lambda s: None)
     assert skills.stale(str(t)) == []
+    cache = t / "ps2rc-port" / "__pycache__"                   # byte code beside a skill's script is no difference
+    cache.mkdir()
+    (cache / "x.cpython-312.pyc").write_bytes(b"x")
+    assert skills.stale(str(t)) == []
+    (t / "ps2rc-port" / "SKILL.md").write_text("changed", encoding="utf-8")
+    assert skills.stale(str(t)) == ["ps2rc-port"]
+    skills.sync([str(t)], say=lambda s: None)
+    assert skills.stale(str(t)) == []
     assert (t / ".gitignore").read_text(encoding="utf-8").strip().endswith("*")
     assert (t / "user-own" / "SKILL.md").exists()            # a skill sync did not make is kept
     skills.sync([str(t)], say=lambda s: None)                  # idempotent

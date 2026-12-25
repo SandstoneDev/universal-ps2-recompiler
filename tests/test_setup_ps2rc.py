@@ -180,6 +180,19 @@ def test_private_repository_message_git(env, capsys):
     assert "private" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("err, code, word", [
+    ("fatal: Remote branch v9 not found in upstream origin", 1, "tag v9 does not exist"),
+    ("fatal: repository '/tmp/x' does not exist", sp.EXIT_PRIVATE, "private"),
+    ("remote: Repository not found.", sp.EXIT_PRIVATE, "private"),
+    ("fatal: unable to access 'https://x/': Could not resolve host: x", 1, "git clone failed"),
+])
+def test_git_clone_error_kinds(monkeypatch, tmp_path, err, code, word):
+    monkeypatch.setattr(sp, "git", lambda *a, **k: (128, "", err))
+    with pytest.raises(sp.SetupError) as e:
+        sp.fetch_git({"url": FAKE_URL}, {"tag": "v9"}, str(tmp_path / "d"), say=lambda s: None)
+    assert word in str(e.value) and e.value.code == code
+
+
 def git_repo(path, files, tag):
     os.makedirs(path)
     for rel, text in files.items():

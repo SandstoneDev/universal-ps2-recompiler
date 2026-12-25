@@ -85,9 +85,13 @@ def problems(src=None):
 
 
 def _files(d):
+    """{relative path: bytes} of what sync copies: Python's byte-code caches are left out there too."""
     out = {}
-    for dp, _dns, fns in os.walk(d):
+    for dp, dns, fns in os.walk(d):
+        dns[:] = [x for x in dns if x != "__pycache__"]
         for fn in fns:
+            if fn.endswith(".pyc"):
+                continue
             p = os.path.join(dp, fn)
             with open(p, "rb") as f:
                 out[os.path.relpath(p, d).replace(os.sep, "/")] = f.read()

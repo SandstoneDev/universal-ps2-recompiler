@@ -278,12 +278,12 @@ def fetch_git(lock, rel, dest, source=None, say=say):
                        "--branch", rel["tag"], url, dest, check=False)
     if rc != 0:
         low = err.lower()
-        if any(s in low for s in ("not found", "authentication", "could not read username", "access denied",
+        if "remote branch" in low and "not found" in low:
+            raise SetupError("tag %s does not exist in %s" % (rel["tag"], url))
+        if any(s in low for s in ("not found", "does not exist", "authentication", "could not read username", "access denied",
                                    "403", "401", "terminal prompts disabled", "does not appear to be a git")):
             raise SetupError(private_message(url, err.strip().splitlines()[-1] if err.strip() else "git error"),
                              EXIT_PRIVATE)
-        if "remote branch" in low and "not found" in low:
-            raise SetupError("tag %s does not exist in %s" % (rel["tag"], url))
         raise SetupError("git clone failed: %s" % err.strip())
     _, head, _ = git("rev-parse", "HEAD", cwd=dest)
     head = head.strip()
