@@ -7,7 +7,8 @@
 **universal-ps2-recompiler is an agent kit**: instructions, skills, a knowledge base and setup scripts that let an AI
 coding agent (Claude Code, or any agent that reads `AGENTS.md` and Agent Skills) port a PlayStation 2 game you own to
 your Sony PSP with **[PS2RC](https://github.com/SandstoneDev/PS2RC)**, a static recompiler that turns a PS2 game's
-program into C and builds it for the PSP with a runtime for what the PSP lacks.
+program into C and builds it for the PSP with a runtime for what the PSP lacks. Much of the method also serves a port to
+the PS Vita with [PS2RC-Vita](https://github.com/SandstoneDev/PS2RC-Vita): see [PSP and PS Vita](#psp-and-ps-vita).
 
 The kit does not contain the engine. On your machine it **downloads PS2RC** at a release it was checked with, verifies
 it, and works on top of it:
@@ -67,6 +68,19 @@ python -m uprkit new-pack SLUS-12345 1.00 --workspace <folder>   # your disc's s
 python -m uprkit status --workspace <folder>
 ```
 
+## PSP and PS Vita
+
+"Universal" means any PS2 game. The two consoles are not at the same stage:
+
+| Part | PSP | PS Vita (native, PS2RC-Vita) |
+|---|---|---|
+| Onboarding, legal checks, recon, game-neutral notes on translation and HLE | yes | the method applies |
+| Setup, build and deploy by this kit | yes | **not yet**: the kit downloads and builds PS2RC for the PSP only; follow PS2RC-Vita's README by hand |
+| Platform skills | `psp-build-test`, `psp-performance`, `ps2rc-psp-porting` | none yet; `ps2rc-vita-porting` is planned |
+| Speed and memory numbers | measured on real PSPs | **none here**: do not use the PSP's numbers or rules, measure on the console |
+
+Running the PSP build on a PS Vita through Adrenaline is a different thing: Unknown, not supported yet.
+
 ## What is in this repository
 
 | Path | What |
@@ -75,7 +89,7 @@ python -m uprkit status --workspace <folder>
 | `docs/AGENT_ONBOARDING.md` | the questions to ask before any work |
 | `docs/WORKSPACE.md` | the workspace layout, why packs live next to the engine, updates |
 | `docs/DEPENDENCIES.md` | every tool a port needs, its official source, checked version and SHA-256, and what to do when a link dies |
-| `skills/` | 11 skills in the Agent Skills format: port orchestrator, PS2RC setup, recon, translation, HLE, PSP build and test, performance, game pack, legal guard, field notes, reference documents |
+| `skills/` | 12 skills in the Agent Skills format: port orchestrator, PS2RC setup, recon, translation, HLE, PSP build and test, PSP performance, measured PSP porting rules, game pack, legal guard, field notes, reference documents |
 | `knowledge/` | field notes from a real port with hardware numbers, game-neutral (`python -m uprkit kb search <words>`) |
 | `uprkit/` | the kit's command line (standard library only): setup, doctor, skills, knowledge base |
 | `tests/` | tests of the kit (no network, no game data) |

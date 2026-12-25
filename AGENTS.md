@@ -51,11 +51,16 @@ machine: every location is asked from the user or discovered, and recorded in `P
 | `skills/ps2rc-translate/SKILL.md` | translation, host build, boot to the first blocker, gates |
 | `skills/hle-authoring/SKILL.md` | kernel and library HLE by name, IOP modules, VU0 programs, the render boundary, reference runs |
 | `skills/psp-build-test/SKILL.md` | PS2RC's doctor, PSP build, PPSSPP booleans, memory-stick deploy with md5, logs, A/B sets |
-| `skills/psp-performance/SKILL.md` | memory budget, I-cache, GE, Media Engine, spikes, levers that change the game |
+| `skills/psp-performance/SKILL.md` | PSP: planning the speed work, memory budget, spikes, clock, levers that change the game |
+| `skills/ps2rc-psp-porting/SKILL.md` | PSP: measured rules with numbers for translator, code placement, memory, VFPU, graphics, sound, Media Engine, pacing, disc |
 | `skills/game-pack/SKILL.md` | filling the game pack (`pack.toml`, hooks, converter recipe) and the user's own menu assets |
 | `skills/legal-guard/SKILL.md` | what may never leave the user's machine; checks before any commit, push or upload |
 | `skills/field-notes/SKILL.md` | adding a game-neutral lesson to `knowledge/` |
 | `skills/fetch-docs/SKILL.md` | finding, downloading and indexing public PS2 / PSP reference documents on the user's machine |
+
+Skills and notes with `psp` in the name, and `knowledge/hardware/`, are for the PSP only. If the user's target is a native PS Vita
+port (PS2RC-Vita), say that this kit does not set it up or build it yet, use only the console-neutral parts (onboarding, legal, recon,
+translation and HLE method) and never quote a PSP number for it.
 
 ## Hard rules
 

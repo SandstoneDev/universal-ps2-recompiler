@@ -10,6 +10,7 @@ def test_skills_valid():
     assert skills.problems() == []
     names = [n for n, _p, _fm in skills.load()]
     for want in ("ps2rc-port", "setup-ps2rc", "ps2-recon", "ps2rc-translate", "hle-authoring", "psp-build-test", "psp-performance",
+                 "ps2rc-psp-porting",
                  "game-pack", "legal-guard", "field-notes"):
         assert want in names
 

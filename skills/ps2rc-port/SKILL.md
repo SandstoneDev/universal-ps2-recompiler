@@ -29,8 +29,9 @@ their own copy with PS2RC's converter (improvements to that pack go to PS2RC as 
 
 Stop and explain if the answers show any of these: the user does not own the disc or got the image from someone else;
 the user wants to share the result (builds, EBOOTs, converted files) with others; the PSP is a 32 MB model
-(PSP-1000) - not supported, the runtime needs the 64 MB large-memory mode; the target is a PS Vita (Adrenaline) -
-Unknown, not supported yet; the user expects a playable result in hours.
+(PSP-1000) - not supported, the runtime needs the 64 MB large-memory mode; the target is a PS Vita (through
+Adrenaline: Unknown, not supported yet; natively: PS2RC-Vita, which this kit does not set up or build yet); the user
+expects a playable result in hours.
 
 ## 1. Fix tools: where a change belongs
 
@@ -72,7 +73,7 @@ reached, what is next and how long it may take.
 | 5 | Translate and boot on the PC | ps2rc-translate | phase 4 | the host build runs to the first blocker, then further, each blocker recorded |
 | 6 | Replace what the PSP lacks | hle-authoring | blockers that need HLE | the game reaches its main loop on the host; gates at zero; two runs guest-identical |
 | 7 | PSP build and hardware | psp-build-test | phase 6 | PPSSPP: boots to the main loop (boolean); the user's PSP: boots, log read back |
-| 8 | Speed and memory | psp-performance | phase 7 on hardware | measured on the user's PSP, one lever at a time, with A/B sets |
+| 8 | Speed and memory | psp-performance, ps2rc-psp-porting | phase 7 on hardware | measured on the user's PSP, one lever at a time, with A/B sets |
 | 9 | Record | field-notes | any lesson that transfers to other games | a note in `knowledge/` (game-neutral) |
 
 Before anything leaves the user's machine (a commit to a public fork, a pull request, an upload, a message with
@@ -138,6 +139,6 @@ timings.
 
 - Kit: `docs/AGENT_ONBOARDING.md` (questionnaire), `docs/WORKSPACE.md`, `docs/DEPENDENCIES.md`
 - PS2RC: `PS2RC/docs/PORTING_GUIDE.md` (the method), `PS2RC/docs/ARCHITECTURE.md`, `PS2RC/docs/GAME_PACK_FORMAT.md`
-- Skills: setup-ps2rc, ps2-recon, ps2rc-translate, hle-authoring, psp-build-test, psp-performance, game-pack,
-  legal-guard, field-notes, fetch-docs
+- Skills: setup-ps2rc, ps2-recon, ps2rc-translate, hle-authoring, psp-build-test, psp-performance,
+  ps2rc-psp-porting, game-pack, legal-guard, field-notes, fetch-docs
 - `knowledge/INDEX.md` - search it before solving a problem from scratch

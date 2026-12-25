@@ -15,6 +15,11 @@ the PSP toolchain, ffmpeg, Qt, atracdenc). Read them in the downloaded checkout.
 Nothing of them is included: the user downloads them on their own machine, under their own licences, after the agent
 asks.
 
+## PS2RCBench (numbers only)
+
+The numbers in `skills/ps2rc-psp-porting` were measured with PS2RCBench (https://github.com/SandstoneDev/PS2RCBench), by the same author.
+Its programs and logs are not included.
+
 ## Agent kit
 
 The agent instructions (`AGENTS.md`, `skills/`, `knowledge/`) adapt ideas from the agent skill

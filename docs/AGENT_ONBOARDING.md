@@ -69,6 +69,8 @@ default of **stop** means: do not continue past this point without an answer.
    - PSP Go (N1000) and PSP Street (E1000): Unknown (not tested).
    - PS Vita / PS TV with Adrenaline: Unknown, not supported yet (the large-memory mode, the kernel helper module and
      the Media Engine are untested there; a test build produced no log at all).
+   - PS Vita / PS TV natively: a different project, PS2RC-Vita (https://github.com/SandstoneDev/PS2RC-Vita). This kit does not
+     set it up or build it yet; its PSP numbers do not apply there.
    Default: stop before phase 7.
 10. **Does it run homebrew, and with which custom firmware and version?** (as its own menu or the system information
     shows it)

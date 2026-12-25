@@ -5,27 +5,29 @@ description: "Make a recompiled PS2 game fit and run faster on the PSP with PS2R
 
 # Speed and memory on the PSP
 
+**Which skill for what.** This one plans the work in a port: memory budget, consent, clock, and what one real port taught. The measured
+rules (translator level, flags, code placement, scratchpad, VFPU, textures, lists, sound, Media Engine, pacing, disc) with their numbers
+are in `skills/ps2rc-psp-porting`: load it before you choose or explain a lever. Both are for the PSP only; for the PS Vita see the
+README's "PSP and PS Vita".
+
+**When a note in `knowledge/` and that skill give different numbers:** the notes are from one real port, the skill mostly from synthetic
+benches. For what to expect in a game trust the real port; for how a mechanism behaves trust the bench. Then measure in this port.
+
 Measure on the user's PSP only (psp-build-test section 5). Profile before you optimise; one lever per A/B set.
 **Performance numbers (fps, frame time, CPU or GE milliseconds, free memory) are trusted only from the real console.**
-PPSSPP, PCSX2 and the PC host build answer correctness questions (boots, renders, this log line appears) - booleans
-and hints, never a speed or memory figure; do not report their numbers as performance and do not choose a lever by
-them.
+PPSSPP, PCSX2 and the PC host build answer yes-or-no questions, never a speed or memory figure.
 
 ## 1. Know where the frame goes
 
-Typical result for a large 3D game: the CPU is the limit, and it is **memory-bound**: CPI around 2.6-2.9, about half
-the cycles stalled on memory, instruction-cache misses (12-13 per 1000 instructions) dominating data-cache misses
-(6-7). The 16 KB I-cache cannot hold the megabytes of code a frame touches. The GE needed about 1.4 ms for about
-10,000 triangles - it is rarely the limit. See `knowledge/hardware/memory-bound-cpu-icache.md`.
+Find the limit first (`skills/ps2rc-psp-porting/references/measuring.md`). In the reference port the CPU was the limit and it was
+**memory-bound**: CPI around 2.6-2.9, about half the cycles stalled, 12-13 instruction-cache misses per 1000 instructions against 6-7
+data-cache misses; the GE needed about 1.4 ms for about 10,000 triangles (`knowledge/hardware/memory-bound-cpu-icache.md`).
 
-Consequences:
-
-- **Code size and layout are speed.** Back-end levers that remove code (ABI mode, base-register masking, dead save
-  removal, branchless clamps) were worth 5-6 % each on hardware; marking never-run functions cold and ordering hot call
-  chains together about 2 %. Smaller is not always faster: `-Os` was 41 % slower; "smaller" flag sets were slower too.
-- Hand-optimised C of the hottest functions gained little (the profile is flat). Replacing work at an API level and
-  moving work to the Media Engine gained much more.
-- Never trust an estimate: build it, run an A/B set.
+- Back-end levers that remove code were worth 5-6 % of the frame each there; cold marking and call-chain ordering about 2 %; `-Os` was
+  41 % slower (`knowledge/translation/backend-levers-measured.md`).
+- Hand-optimised C of the hottest functions gained little: the profile was flat. Replacing work at an API level and moving work to the
+  Media Engine gained much more.
+- Never trust an estimate, nor a percentage from a synthetic bench: build it, run an A/B set.
 
 ## 2. Memory (64 MB models, large-memory mode)
 
@@ -44,26 +46,23 @@ share it.
 
 ## 3. Frame-time spikes are a separate problem
 
-Keep a frame-time histogram and the top sources of the slowest frames. Usual sources: synchronous log writes (one
-in-frame write cost 107 ms), synchronous disc reads, the game's own streaming loads, first-use texture or mesh
-conversions. Fixes: buffer the log and commit it from another thread; read the disc asynchronously answering the
-game's polls the PS2 way; convert at load time with a large enough cache (measure before building install-time
-pre-converted files - in the reference port they would not have paid).
+Keep a frame-time histogram and the top sources of the slowest frames. Usual sources: synchronous log writes (one in-frame write cost
+107 ms), synchronous disc reads, the game's own streaming loads, first-use texture or mesh conversions. Who reads, who writes the log and
+at which priority: `skills/ps2rc-psp-porting/references/disc.md`; converting while loading: its `graphics.md`. Answer the game's polls
+the PS2 way when reads become asynchronous.
 
 ## 4. Media Engine
 
-Offloading sample rendering to the ME saved about 6 ms per frame. Rules: start it through a kernel call (kubridge);
-its caches are not coherent with the main CPU (write back, sync, then publish; small flags uncached); no libc calls
-in ME code (check by disassembly); park it on suspend (the kernel helper replaces the sleep handler); taking it over
-stops the firmware's video and ATRAC decoders - start it after the movies; qualify it on hardware in three steps
-(heartbeat, shadow mode comparing results, live). Judge an offload by the main core's total frame time: moving more
-work there once cost as much on the main core as it saved. `knowledge/hardware/media-engine-rules.md`.
+Offloading sample rendering saved about 6 ms per frame in the reference port. What to give it and how to hand over:
+`skills/ps2rc-psp-porting/references/media-engine.md`. Safety rules (start through kubridge, no libc calls, sleep handler, movies first,
+heartbeat - shadow mode - live): `knowledge/hardware/media-engine-rules.md`. Judge an offload by the main core's total frame time: moving
+more work there once cost as much on the main core as it saved.
 
 ## 5. Levers that change the game - ask the user
 
-Fewer people and vehicles, a shorter draw distance, lower detail, skipping work the port does not display, simulating
-far entities less often: these were the biggest single gains (tens of ms) but they change the user's game. Present the
-trade-off, make each one a run option, default to the original behaviour unless the user chooses otherwise.
+Fewer people and vehicles, a shorter draw distance, lower detail, simulating far entities less often: the biggest single gains (tens of
+ms), but they change the user's game. Present the trade-off, make each one a run option, default to the original behaviour unless the user
+chooses otherwise. What each was worth in one port: `skills/ps2rc-psp-porting/references/engine-knobs.md`.
 
 ## 6. Clock
 
