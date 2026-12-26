@@ -12,7 +12,7 @@ per translation or HLE topic, per workflow step, or per engine/middleware **cate
 
 | Folder | What |
 |---|---|
-| `hardware/` | the PSP (and PS2) as measured: CPU, caches, memory, memory stick, GE, Media Engine, kernel |
+| `hardware/` | the PSP, the PS Vita (and PS2) as measured: CPU, caches, memory, memory stick, GE, GXM, Media Engine, kernel |
 | `translation/` | analysing and translating R5900 code |
 | `hle/` | replacing the PS2 kernel, libraries, IOP and devices |
 | `engines/` | engine and middleware categories: render boundaries that worked |
@@ -38,6 +38,10 @@ per translation or HLE topic, per workflow step, or per engine/middleware **cate
 | GE hangs, garbage, missing primitives | [GE display-list safety](hardware/ge-display-list-safety.md) |
 | Media Engine | [Media Engine rules](hardware/media-engine-rules.md) |
 | Power-off at exit | [Exit order](hardware/exit-order.md), [Kernel module must export module_stop](hardware/kernel-module-export-module-stop.md) |
+| PS Vita: CPU copies, read-backs, memory | [CPU bandwidth and L2](hardware/vita-cpu-bandwidth-l2.md), [CDRAM and uncached reads](hardware/vita-cdram-uncached-reads.md), [Main-memory budget](hardware/vita-main-memory-budget.md) |
+| PS Vita: GXM draw, scene and shader costs | [Draw calls](hardware/vita-gxm-draw-costs.md), [Scenes](hardware/vita-gxm-scene-cost.md), [Fragment shaders](hardware/vita-fragment-shader-costs.md), [MSAA depth reopen](hardware/vita-msaa-depth-reopen.md) |
+| PS Vita: freezes or vanishing draws after long play | [Runtime shader compiles](hardware/vita-runtime-shader-compiles.md), [Shader patcher heap](hardware/vita-shader-patcher-heap.md), [Texture heap full](hardware/vita-texture-heap-full-silent-dummy.md) |
+| PS Vita: threads, cores, floats | [Cores saturated](hardware/vita-cores-saturated-placement.md), [Thread wake latency](hardware/vita-thread-wake-latency.md), [VFP RZ + FTZ](hardware/vita-vfp-rz-ftz-no-neon.md) |
 | PPSSPP says it works, the PSP does not | [PPSSPP gives booleans, the PSP gives numbers](workflow/ppsspp-booleans-hardware-numbers.md) |
 | Copying to the memory stick | [Copy file by file, verify md5](workflow/deploy-md5-verify.md) |
 | Which log is this? | [Verify the log you read](workflow/log-path-verification.md) |
